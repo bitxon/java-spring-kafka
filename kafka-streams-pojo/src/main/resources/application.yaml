@@ -1,0 +1,16 @@
+server:
+  port: 0 #random
+
+spring:
+  application:
+    name: app-kafka-streams
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: ${spring.application.name} # also used as consumer 'group-id'
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+        default.deserialization.exception.handler: org.apache.kafka.streams.errors.LogAndContinueExceptionHandler # default='LogAndFailExceptionHandler'
+        spring.json.value.default.type: bitxon.spring.kafka.model.Invoice
+        spring.json.use.type.headers: false # default='true'

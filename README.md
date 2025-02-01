@@ -61,6 +61,20 @@ docker compose up -d
 ```
 
 ---
+## Kafka: Streams Pojo Processing
+
+### Description
+- `KafkaStreamsConfig` forward message from `streams-input` to `streams-output` using Kafka Streams, invalid messages are skipped
+
+### Run
+```shell
+docker compose up -d
+```
+```shell
+./gradlew kafka-streams-pojo:bootRun
+```
+
+---
 ## Test
 
 [Open Kafka-UI](http://localhost:9000)
