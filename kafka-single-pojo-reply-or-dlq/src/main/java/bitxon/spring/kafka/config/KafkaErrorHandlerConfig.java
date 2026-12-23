@@ -5,10 +5,15 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.listener.CommonErrorHandler;
+import org.springframework.kafka.listener.ConsumerAwareRecordRecoverer;
 import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
+import org.springframework.kafka.listener.RetryListener;
 import org.springframework.util.backoff.BackOff;
 import org.springframework.util.backoff.FixedBackOff;
+
+import static org.springframework.core.NestedExceptionUtils.getMostSpecificCause;
+import static org.springframework.kafka.support.KafkaUtils.format;
 
 @Slf4j
 @Configuration
@@ -28,11 +33,16 @@ public class KafkaErrorHandlerConfig {
     @Bean
     public CommonErrorHandler commonErrorHandler(DeadLetterPublishingRecoverer dlqRecoverer) {
         BackOff backOff = new FixedBackOff(100, 5);
+        ConsumerAwareRecordRecoverer recoverer = (rec, consumer, ex) -> {
+            log.error("Processing failed for {}, sending to DLQ", format(rec), getMostSpecificCause(ex));
+            dlqRecoverer.accept(rec, consumer, ex);
+        };
+        RetryListener retryListener = (rec, ex, attempt) -> log.warn("Attempt {} failed for {}: {}", attempt, format(rec), getMostSpecificCause(ex).getClass().getSimpleName());
 
-        var errorHandler = new DefaultErrorHandler(dlqRecoverer, backOff);
+        var errorHandler = new DefaultErrorHandler(recoverer, backOff);
         errorHandler.addNotRetryableExceptions(CustomNonRetryableException.class);
+        errorHandler.setRetryListeners(retryListener);
 
         return errorHandler;
     }
-
 }
