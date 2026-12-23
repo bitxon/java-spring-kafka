@@ -1,7 +1,8 @@
 package bitxon.spring.kafka.utils;
 
 import org.apache.kafka.clients.admin.AdminClient;
-import org.apache.kafka.clients.admin.ConsumerGroupListing;
+import org.apache.kafka.clients.admin.GroupListing;
+import org.apache.kafka.clients.admin.ListGroupsOptions;
 import org.apache.kafka.clients.admin.OffsetSpec;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.TopicPartition;
@@ -30,8 +31,8 @@ public class KafkaAdmin {
 
     public Set<String> consumerIds() {
         try {
-            return adminClient.listConsumerGroups().all().get().stream()
-                .map(ConsumerGroupListing::groupId)
+            return adminClient.listGroups(ListGroupsOptions.forConsumerGroups()).all().get().stream()
+                .map(GroupListing::groupId)
                 .collect(Collectors.toSet());
         } catch (InterruptedException | ExecutionException e) {
             throw new RuntimeException(e);

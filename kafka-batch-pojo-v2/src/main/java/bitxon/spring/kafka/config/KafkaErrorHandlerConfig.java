@@ -20,7 +20,7 @@ public class KafkaErrorHandlerConfig {
 
     /**
      * This will override CommonErrorHandler specified in:
-     * {@link org.springframework.boot.autoconfigure.kafka.KafkaAnnotationDrivenConfiguration#kafkaListenerContainerFactoryConfigurer KafkaAnnotationDrivenConfiguration}
+     * {@link org.springframework.boot.kafka.autoconfigure.KafkaAnnotationDrivenConfiguration#kafkaListenerContainerFactoryConfigurer KafkaAnnotationDrivenConfiguration}
      * <p>
      * Default non-retryable exceptions could be found in
      * {@link org.springframework.kafka.listener.ExceptionClassifier#defaultFatalExceptionsList ExceptionClassifier}

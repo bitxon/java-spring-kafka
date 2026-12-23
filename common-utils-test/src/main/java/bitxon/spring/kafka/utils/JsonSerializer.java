@@ -1,20 +1,16 @@
 package bitxon.spring.kafka.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Serializer;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 class JsonSerializer<T> implements Serializer<T> {
     private final ObjectMapper jsonMapper;
 
     public JsonSerializer() {
-        jsonMapper = JsonMapper.builder()
-            .findAndAddModules()
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-            .build();
+        jsonMapper = JsonMapper.builder().build();
     }
 
     @Override
@@ -27,7 +23,7 @@ class JsonSerializer<T> implements Serializer<T> {
         }
         try {
             return jsonMapper.writeValueAsBytes(data);
-        } catch (JsonProcessingException exception) {
+        } catch (JacksonException exception) {
             throw new SerializationException(
                 "Can't serialize data [%s] for topic [%s]".formatted(data, topic), exception);
         }
