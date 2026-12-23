@@ -11,7 +11,7 @@ import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.listener.CommonErrorHandler;
 import org.springframework.kafka.support.converter.BatchMessagingMessageConverter;
-import org.springframework.kafka.support.converter.JsonMessageConverter;
+import org.springframework.kafka.support.converter.JacksonJsonMessageConverter;
 import org.springframework.kafka.support.converter.RecordMessageConverter;
 
 import java.util.Map;
@@ -43,7 +43,7 @@ public class KafkaConsumerShipmentConfig {
 
     @Bean
     public RecordMessageConverter converter() {
-        return new JsonMessageConverter();
+        return new JacksonJsonMessageConverter();
     }
 
     @Bean

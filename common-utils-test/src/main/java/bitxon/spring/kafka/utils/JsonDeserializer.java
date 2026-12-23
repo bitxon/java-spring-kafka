@@ -1,12 +1,11 @@
 package bitxon.spring.kafka.utils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import org.apache.kafka.common.errors.SerializationException;
 import org.apache.kafka.common.serialization.Deserializer;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
-import java.io.IOException;
 import java.util.Arrays;
 
 class JsonDeserializer<T> implements Deserializer<T> {
@@ -15,10 +14,7 @@ class JsonDeserializer<T> implements Deserializer<T> {
 
     public JsonDeserializer(Class<T> klass) {
         this.klass = klass;
-        this.jsonMapper = JsonMapper.builder()
-            .findAndAddModules()
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-            .build();
+        this.jsonMapper = JsonMapper.builder().build();
     }
 
     @Override
@@ -31,7 +27,7 @@ class JsonDeserializer<T> implements Deserializer<T> {
         }
         try {
             return jsonMapper.readValue(data, klass);
-        } catch (IOException exception) {
+        } catch (JacksonException exception) {
             throw new SerializationException(
                 "Can't deserialize data [%s] from topic [%s]".formatted(Arrays.toString(data), topic), exception);
         }

@@ -6,21 +6,21 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.DynamicPropertyRegistrar;
 import org.springframework.test.context.DynamicPropertyRegistry;
-import org.testcontainers.containers.KafkaContainer;
+import org.testcontainers.kafka.ConfluentKafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 
 @TestConfiguration(proxyBeanMethods = false)
 public class TestContainersConfig {
 
     @Bean
-    public DynamicPropertyRegistrar propertiesOverride(KafkaContainer kafka) {
+    public DynamicPropertyRegistrar propertiesOverride(ConfluentKafkaContainer kafka) {
         return (registry) -> registry.add("spring.kafka.bootstrap-servers", kafka::getBootstrapServers);
     }
 
     @Bean
     @ServiceConnection
-    public KafkaContainer kafkaContainer() {
-        return new KafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:7.2.1"));
+    public ConfluentKafkaContainer kafkaContainer() {
+        return new ConfluentKafkaContainer(DockerImageName.parse("confluentinc/cp-kafka:8.4.1"));
     }
 
     @Bean
